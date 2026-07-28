@@ -3,8 +3,8 @@
 
 // ─── API CONFIGURATION ────────────────────────────────────────────────────────
 // Change this to your Render URL when deploying to Vercel
-// Example: window.API_BASE_URL = 'https://momoskatta-backend.onrender.com';
-window.API_BASE_URL = window.location.hostname === 'localhost' ? 'http://localhost:3000' : 'https://YOUR-RENDER-URL.onrender.com';
+// Example: window.API_BASE_URL = 'https://momos-katta-admin.onrender.com';
+window.API_BASE_URL = 'https://momos-katta-admin.onrender.com';
 
 const CONFIG_DEFAULTS = {
     phone:        '+918459523940',
