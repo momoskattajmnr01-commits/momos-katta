@@ -808,3 +808,249 @@ header.scrolled {
     0% { transform: translateX(0); }
     100% { transform: translateX(-50%); }
 }
+
+/* Cart UI Styles */
+.cart-float-btn {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    right: auto;
+    background: var(--primary-color);
+    color: var(--bg-dark);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.4);
+    cursor: pointer;
+    z-index: 999;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.cart-float-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(255, 193, 7, 0.6);
+}
+
+.cart-float-btn.hidden {
+    display: none;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--accent-color);
+    color: white;
+    font-size: 0.8rem;
+    font-weight: bold;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid var(--bg-dark);
+}
+
+.cart-drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+    transition: opacity 0.3s;
+}
+
+.cart-drawer-overlay.hidden {
+    display: none;
+    opacity: 0;
+}
+
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 100%;
+    max-width: 400px;
+    height: 100vh;
+    background: var(--secondary-dark);
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -5px 0 25px rgba(0,0,0,0.5);
+    transition: right 0.3s ease-in-out;
+    border-left: 1px solid var(--glass-border);
+}
+
+.cart-drawer.open {
+    right: 0;
+}
+
+.cart-drawer.hidden {
+    display: none;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.cart-header h2 {
+    margin: 0;
+    color: var(--primary-color);
+}
+
+#close-cart-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--secondary-light);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 1px solid var(--glass-border);
+}
+
+.cart-item-info h4 {
+    margin: 0 0 5px 0;
+}
+
+.cart-item-price {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.cart-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.qty-btn {
+    background: var(--glass-bg);
+    border: 1px solid var(--primary-color);
+    color: var(--text-light);
+    width: 25px;
+    height: 25px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.qty-btn:hover {
+    background: var(--primary-color);
+    color: var(--bg-dark);
+}
+
+.cart-footer {
+    padding: 20px;
+    border-top: 1px solid var(--glass-border);
+    background: rgba(18, 18, 18, 0.95);
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+#cart-total-price {
+    color: var(--primary-color);
+}
+
+.cart-checkout-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#cart-mobile {
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+    background: var(--secondary-light);
+    color: var(--text-light);
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+#cart-mobile:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+#checkout-btn {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    background: #25D366; /* WhatsApp Green */
+    color: white;
+}
+
+#checkout-btn:hover {
+    background: #20b858;
+}
+
+.add-to-cart-btn {
+    background: var(--primary-color);
+    color: var(--bg-dark);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: var(--transition);
+}
+
+.add-to-cart-btn:hover {
+    background: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+.item-qty-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--secondary-light);
+    border-radius: 8px;
+    padding: 5px;
+    border: 1px solid var(--glass-border);
+    width: 100%;
+}
+
+.item-qty-controls .qty-btn {
+    width: 30px;
+    height: 30px;
+}

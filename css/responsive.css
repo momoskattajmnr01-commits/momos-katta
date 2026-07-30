@@ -112,6 +112,12 @@
         bottom: 80px; /* Above the sticky bar */
     }
     
+    .cart-float-btn {
+        bottom: 85px;
+        left: 20px;
+        right: auto;
+    }
+    
     .cursor-glow {
         display: none; /* Disable cursor glow on mobile */
     }

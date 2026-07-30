@@ -296,8 +296,7 @@
             </div>
 
             <div class="menu-categories">
-                <button class="category-btn active" data-filter="all">All</button>
-                <button class="category-btn" data-filter="veg">Veg Momos</button>
+                <button class="category-btn active" data-filter="veg">Veg Momos</button>
                 <button class="category-btn" data-filter="paneer">Paneer Momos</button>
                 <button class="category-btn" data-filter="corn">Corn Momos</button>
                 <button class="category-btn" data-filter="fries">Fries</button>
@@ -444,6 +443,44 @@
     </footer>
 
     <!-- Back to Top button removed as per request -->
+
+    <!-- Cart Floating Button -->
+    <div id="cart-float-btn" class="cart-float-btn hidden">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="cart-count" class="cart-badge">0</span>
+    </div>
+
+    <!-- Cart Drawer Modal -->
+    <div id="cart-drawer-overlay" class="cart-drawer-overlay hidden"></div>
+    <div id="cart-drawer" class="cart-drawer hidden">
+        <div class="cart-header">
+            <h2>Your Order</h2>
+            <button id="close-cart-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <!-- Items injected by JS -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total Amount:</span>
+                <span id="cart-total-price">₹0</span>
+            </div>
+            <div class="cart-checkout-form">
+                <div class="checkout-options" style="margin-bottom: 15px; display: flex; gap: 15px; justify-content: center;">
+                    <label style="color: #fff; font-size: 0.9rem; cursor: pointer;">
+                        <input type="radio" name="checkoutType" value="whatsapp" checked> WhatsApp Message
+                    </label>
+                    <label style="color: #fff; font-size: 0.9rem; cursor: pointer;">
+                        <input type="radio" name="checkoutType" value="app"> App Message
+                    </label>
+                </div>
+                <input type="tel" id="cart-mobile" placeholder="Enter Mobile Number" required pattern="[0-9]{10}" style="display: none;">
+                <textarea id="cart-address" placeholder="Enter Delivery Address" style="display: none; width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #444; background: #222; color: #fff; margin-bottom: 10px; resize: vertical;" rows="3"></textarea>
+                <button id="checkout-btn" class="btn"><i class="fa-brands fa-whatsapp"></i> Checkout via WhatsApp</button>
+                <p id="checkout-note" style="font-size: 0.75rem; color: #777; margin-top: 10px; text-align: center;">We will request your location to deliver the food!</p>
+            </div>
+        </div>
+    </div>
 
     <!-- Scripts -->
     <script src="js/config.js"></script>
